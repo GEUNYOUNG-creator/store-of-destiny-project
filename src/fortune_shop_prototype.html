@@ -1281,7 +1281,7 @@
       inset: 0;
       width: 100%;
       height: 100%;
-      background-image: url('./src/assets/banquet/banquet_bg.jpg?v=5');
+      background-image: url('./src/assets/banquet/banquet_bg.jpg?v=6');
       background-size: cover;
       background-position: center 48%;
       overflow: hidden;
@@ -3217,7 +3217,7 @@
       backdrop: 'radial-gradient(circle at 50% 18%, #1d5c4c 0%, #10322b 48%, #071311 100%)',
       sheetBg: 'linear-gradient(180deg, rgba(11,31,26,0.94), rgba(6,16,14,0.98))',
       particleColor: 0x34d399,
-      uvOffsetY: 0.10,
+      uvOffsetY: 0.04,
       openSrc: 'assets/char3d_sasang_open.jpg',
       blinkSrc: 'assets/char3d_sasang_blink.jpg',
       pet: {
@@ -11339,7 +11339,7 @@ ${opts.healthDiet ? opts.healthDiet + '\n' : ''}몸에 이로운 음식으로는
 
       banquetMount.innerHTML = `
         <div id="banquet-2d-stage">
-          <img src="./src/assets/banquet/banquet_bg.jpg?v=5" alt="" class="absolute inset-0 w-full h-full object-cover pointer-events-none select-none" style="object-position:center center;" />
+          <img src="./src/assets/banquet/banquet_bg.jpg?v=6" alt="" class="absolute inset-0 w-full h-full object-cover pointer-events-none select-none" style="object-position:center center;" />
           <button id="banquet-candle-hotspot" type="button" title="소원초 열기" style="left:50%; top:49%;">
             <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-950/85 border border-amber-300/75 text-amber-100 shadow-lg whitespace-nowrap">🕯️ 소원초</span>
           </button>
@@ -11863,8 +11863,8 @@ ${opts.healthDiet ? opts.healthDiet + '\n' : ''}몸에 이로운 음식으로는
       }
       entry = { tex: null, blinkTex: null, loaded: false, callbacks: onLoadCb ? [onLoadCb] : [] };
       skinTexEntries[k] = entry;
-      const url = `./src/assets/skins/${charId}_${mode}.jpg?v=5`;
-      const blinkUrl = `./src/assets/skins/${charId}_${mode}_blink.jpg?v=5`;
+      const url = `./src/assets/skins/${charId}_${mode}.jpg?v=6`;
+      const blinkUrl = `./src/assets/skins/${charId}_${mode}_blink.jpg?v=6`;
 
       const blinkImg = new Image();
       blinkImg.crossOrigin = 'anonymous';
@@ -11935,7 +11935,7 @@ ${opts.healthDiet ? opts.healthDiet + '\n' : ''}몸에 이로운 음식으로는
           if (state.currentIdx === idx && getCharSkinMode(c.id) === mode) applyCurrentSkinIfUnlocked();
         });
         if (entry && entry.loaded && entry.tex && entry.tex.image && entry.tex.image.naturalWidth > 0) {
-          return { open: entry.tex, blink: (entry.blinkTex && entry.blinkTex.image) ? entry.blinkTex : entry.tex, bgUrl: `./src/assets/skins/${c.id}_${mode}.jpg?v=5` };
+          return { open: entry.tex, blink: (entry.blinkTex && entry.blinkTex.image) ? entry.blinkTex : entry.tex, bgUrl: `./src/assets/skins/${c.id}_${mode}.jpg?v=6` };
         }
       }
       return null;
