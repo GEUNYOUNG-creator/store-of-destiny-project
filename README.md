@@ -1,10 +1,10 @@
-# 🔮 운명상점 (Store of Destiny) — v44 Release
+# 🔮 운명상점 (Store of Destiny) — v45 Release
 
 3D 인터랙티브 운명 마스터, 친밀도 성장 시스템(Lv.1~Lv.5), 2D 탑다운 연회장 & 소원초 커뮤니티를 결합한 풀스택 웹·모바일 운세 서비스입니다.
 
 ---
 
-## ✨ v44 주요 업데이트 요약
+## ✨ v45 주요 업데이트 요약
 
 ### 1. 9인 운명 마스터 라인업 & 4인 캐릭터 전면 리뉴얼 (v38~v39)
 | 번호 | 분야 | 마스터 | 동반 펫 (Lv.2 해금) | 비고 |
@@ -69,6 +69,6 @@ uvicorn backend.server:app --host 0.0.0.0 --port 8000 --reload
 ### Git 푸시 (Render 자동 배포)
 ```bash
 git add -A
-git commit -m "v44 character renames (도윤·백경·타라·루나), sasang 4-outfit scale/center lock, README"
+git commit -m "v45 pixel-locked sasang base frame & uniform outfit toast messages"
 git push origin main
 ```
