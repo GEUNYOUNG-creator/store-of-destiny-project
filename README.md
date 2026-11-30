@@ -1,21 +1,66 @@
-# 운명상점 (Fortune Shop) Full-Stack MVP
+# 🔮 운명상점 (Store of Destiny) — v39 Release
 
-## 포함 기능
-- 7인 3D 마스터 + 7종 3D 미니 캐릭터 (사주·혈액형·별자리·타로·MBTI·관상·손금)
-- 사주 신살(도화살·역마살·화개살·천을귀인) 성별 맞춤 상황 일러스트
-- 타로 22장 메이저 아르카나 부채꼴 3장 뽑기
-- 관상 대표 타입 분석 + AI 미래 배우자 얼굴 생성 (`/api/vision` + `/api/spouse-portrait`)
-- 로그인 API (Google OAuth / Kakao OAuth / 이메일 회원가입·로그인) + 영구 DB 저장소 (PostgreSQL / SQLite 자동 전환)
+3D 인터랙티브 운명 마스터, 친밀도 성장 시스템(Lv.1~Lv.5), 2D 탑다운 연회장 & 소원초 커뮤니티를 결합한 풀스택 웹·모바일 운세 서비스입니다.
 
-## Render 환경변수 설정 (Environment)
-- `GEMINI_API_KEY`: Google AI Studio 무료 API 키
-- `GEMINI_MODEL`: `gemini-3.5-flash-lite`
-- `DATABASE_URL`: Supabase 또는 Neon 무료 PostgreSQL 연결 URI (`postgresql://...`) — 미설정 시 로컬 SQLite 자동 사용
-- `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`: Google OAuth 2.0 (콜백 URL: `https://store-of-destiny-project.onrender.com/api/auth/google/callback`)
-- `KAKAO_CLIENT_ID`, `KAKAO_CLIENT_SECRET`: Kakao Developers OAuth (콜백 URL: `https://store-of-destiny-project.onrender.com/api/auth/kakao/callback`)
+---
 
+## ✨ v39 주요 업데이트 요약
 
-## 최근 주요 업그레이드 (v2.0)
-- **8번째 사상의학(四象醫學) 캐릭터 '다온' & 미니 펫 '초롱이' 추가**: 전용 3D 포트레이트(`char3d_sasang_open/blink.jpg`, `pet3d_sasang_open/blink.jpg`), **사상의학 도감**(태양인·태음인·소양인·소음인 4대 체질 미리보기), 체질 직접 선택 및 **전신 사진 액티브 가이드라인 촬영 + Vision AI 체질 판별** 및 상세 신체 특징·식단·운동 안내.
-- **전 캐릭터(8인) 개성 있는 젊고 경쾌한 보이스(TTS) 시스템**: 루미의 발랄한 기준 톤을 포함해 8명 전원 어리고 늘어지지 않는 전용 음색(pitch/rate) 적용, 상단 보이스 버튼·말풍선 터치·풀이 결과 음성 듣기·환경설정 ON/OFF 지원.
-- **전통 사주 신살 13종 대폭 확장 및 전 영역 장문·컬러 포인트 가독성 개편**: 도화살·역마살·화개살·천을귀인 외에 **현침살·백호대살·괴강살·홍염살·귀문관살·원진살·문창귀인·천덕귀인·양인살** 정밀 판별 추가, 문단 분리 및 핵심 포인트 컬러 하이라이트 렌더러(`formatRichReadingHtml`) 적용.
+### 1. 9인 운명 마스터 라인업 & 4인 캐릭터 전면 리뉴얼 (v38~v39)
+| 번호 | 분야 | 마스터 | 동반 펫 (Lv.2 해금) | 비고 |
+| :-: | :--- | :--- | :--- | :--- |
+| 1 | 사주 명리 | 연화 | 청옥이 (아기 옥룡) | 여성 스튜디오 보이스 |
+| 2 | 혈액형 궁합 | 루미 | 루피 (아기 뱀파이어 박쥐) | 여성 스튜디오 보이스 |
+| 3 | 별자리 운세 | 스텔라 | 별똥이 (별빛 여우냥) | 여성 스튜디오 보이스 |
+| 4 | 타로 리딩 | 셀레네 | 미호 (자수정 구미호) | 여성 스튜디오 보이스 |
+| 5 | MBTI 케미 | 하린 | 모모 (구름 토끼) | 여성 스튜디오 보이스 |
+| 6 | 관상학 | 아린 | 옥부엉이 | **신규 남성 거울두상 캐릭터 + 남성 보이스** |
+| 7 | 손금학 | 서연 | 금별냥이 | **신규 여성 점술가 캐릭터 + 전용 보이스** |
+| 8 | 사상의학 | 다온 | 초롱이 | **신규 남성 한의사 캐릭터 + 남성 보이스** |
+| 9 | 꿈 해몽 | 몽화 | 구름이 | **신규 양소녀 캐릭터 + 전용 보이스** |
+
+*(기존 4인 원본 에셋 52종은 `src/assets/dummy_legacy/` 경로에 안전하게 보관되어 있습니다.)*
+
+---
+
+### 2. 친밀도 Lv.1 ~ Lv.5 성장 & 해금 시스템
+- **Lv.2 · 운명 펫 동반**: 해당 마스터 화면 구석에 2D 마스코트 펫 등장, 하루 3회 쓰다듬기(`+8 XP` + 복주머니 조각, 5조각 = 이용권 1장), 운세 분석 중 귀여운 펫 로딩 연출, 연회장 바닥 산책 합류.
+- **Lv.3 · 히든 보이스 ON/OFF**: 우측 상단 토글로 각 캐릭터의 원래 보이스와 다정한 히든 보이스를 캐릭터별로 개별 전환 가능.
+- **Lv.4 · 캐릭터별 의상 3종 (`기본 / 의상1 / 의상2 / 의상3`)**: 좌측 4단 탭 및 연회장 캐릭터 선택 창에서 즉시 교체 가능하며, **모든 의상 27종에 자연스러운 눈 깜빡임(`*_blink.jpg`) 프레임**이 적용됩니다.
+- **Lv.5 · 탑다운 2D 연회장 & 1:1 비밀 대화**:
+  - 탑다운 뷰 2D 연회장에서 Lv.5 해금 미니미 9명이 소원초를 둘러싸고 자리하며, Lv.2 이상 해금된 2D 펫들이 연회장 바닥을 자유롭게 산책합니다(상점을 다녀오거나 의상을 바꿔도 실시간 위치 유지).
+  - 하단 이름표에서 캐릭터별 **1:1 비밀 대화** 및 **의상 변경**을 바로 실행할 수 있습니다.
+  - 중앙 **소원초**를 눌러 소원을 남기면 내 운명 펫이 프로필 배달부로 함께 표시됩니다.
+
+---
+
+### 3. 핵심 운세 & 리텐션 기능
+- **맞춤형 오브젝트 입력 UI**: 청동거울(관상), 황금 돋보기(손금), 한지 사상체질 처방전(사상의학), 달빛 꿈 해몽장(꿈해몽) 등 테마별 전용 UI 제공.
+- **리텐션 & 바이럴**: 7일 연속 출석 체크, 내 프로필·친구 슬롯 & 월간 운세 캘린더, 2027 정미년 신년운세 4종 팩, 카카오톡 궁합 초대 딥링크(`?invite=compat`).
+- **결과 카드 이미지 저장 & 공유**: 다단 문단 포맷팅 및 동적 높이 결과 카드 PNG 생성.
+- **계정별 환경설정 동기화**: 로그인 시 캐릭터별 의상(`skin_modes_map`) 및 보이스(`voice_modes_map`) 설정이 서버(`/api/user/preferences`)에 자동 저장·복원됩니다.
+- **저작권 표기**: `© 2026 운명상점 · copyright by 잔향 Lab`
+
+---
+
+## 🛠️ 기술 스택 & 프로젝트 구조
+- **Frontend**: Vanilla JS + Tailwind CSS + Three.js (`CLEAN_VERT` / `CLEAN_FRAG` 3D 바디 모핑 & 눈 깜빡임 셰이더) + PWA (`sw.js`)
+- **Backend**: FastAPI (`backend/server.py`) — 정적 에셋 서빙(`/src/assets/{skins,banquet,voices,cutouts,models,spouses}`), 사용자 인증·결제권·환경설정 SQLite/PostgreSQL 연동, AI 운세/관상/1:1 대화 API
+- **Mobile**: Capacitor Android (`scripts/prepare-web.mjs`, `android/`) + Google AdMob 브릿지
+
+---
+
+## 🚀 실행 및 배포 방법
+
+### 로컬 실행
+```bash
+pip install -r backend/requirements.txt
+uvicorn backend.server:app --host 0.0.0.0 --port 8000 --reload
+```
+
+### Git 푸시 (Render 자동 배포)
+```bash
+git add -A
+git commit -m "v39 copyright update (잔향 Lab) and full README"
+git push origin main
+```
