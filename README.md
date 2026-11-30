@@ -1,10 +1,10 @@
-# 🔮 운명상점 (Store of Destiny) — v39 Release
+# 🔮 운명상점 (Store of Destiny) — v42 Release
 
 3D 인터랙티브 운명 마스터, 친밀도 성장 시스템(Lv.1~Lv.5), 2D 탑다운 연회장 & 소원초 커뮤니티를 결합한 풀스택 웹·모바일 운세 서비스입니다.
 
 ---
 
-## ✨ v39 주요 업데이트 요약
+## ✨ v42 주요 업데이트 요약
 
 ### 1. 9인 운명 마스터 라인업 & 4인 캐릭터 전면 리뉴얼 (v38~v39)
 | 번호 | 분야 | 마스터 | 동반 펫 (Lv.2 해금) | 비고 |
@@ -41,6 +41,12 @@
 - **계정별 환경설정 동기화**: 로그인 시 캐릭터별 의상(`skin_modes_map`) 및 보이스(`voice_modes_map`) 설정이 서버(`/api/user/preferences`)에 자동 저장·복원됩니다.
 - **저작권 표기**: `© 2026 운명상점 · copyright by 잔향 Lab`
 
+
+### 4. v40~v42 품질 검수 및 시각 보정 업데이트
+- **전 캐릭터 의상별 전용 미소·눈깜빡임 (v41)**: 의상 변경 시 기본 의상이 얼굴·목에 겹쳐 보이던 현상을 제거하고, 사상의학·손금·꿈해몽 9종 의상 전용 미소 이미지 개별 제작 및 기존 5인 15종 양쪽 눈 정밀 마스킹 시각 검수 완료.
+- **사상의학 3:4 와이드 프레임 통일 (v40)**: 기본 이미지를 의상1~3과 동일한 3:4 와이드 비율·좌표로 통일해 전환 시 화면 흔들림 제거 및 상단 여백 보정(`uvOffsetY: 0.13`).
+- **손금 캐릭터 얼굴 중앙 정렬 (v42)**: 손금 캐릭터 기본 및 의상1~3·미소 프레임 8종을 얼굴 중심 상반신 구도로 통일 리프레이밍(`uvOffsetY: 0.14`)해 모바일 스테이지 정중앙에 안정적으로 배치.
+
 ---
 
 ## 🛠️ 기술 스택 & 프로젝트 구조
@@ -61,6 +67,6 @@ uvicorn backend.server:app --host 0.0.0.0 --port 8000 --reload
 ### Git 푸시 (Render 자동 배포)
 ```bash
 git add -A
-git commit -m "v39 copyright update (잔향 Lab) and full README"
+git commit -m "v42 palm face centering, clean per-outfit smiles, README update"
 git push origin main
 ```
